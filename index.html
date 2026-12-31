@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفاجأة 2027</title>
+  <meta name="description" content="عدّ تنازلي لمفاجأة خاصة" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #1a1025;
+      --bg-2: #2d1b3d;
+      --bg-3: #3b1f2b;
+      --warm: #f6c89f;
+      --warm-2: #f2a6a0;
+      --gold: #f7d9a8;
+      --text: #fff7f2;
+      --muted: #e8d6cf;
+      --card: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --glow: rgba(246, 200, 159, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 900px 500px at 80% -10%, rgba(242, 166, 160, 0.28), transparent 60%),
+        radial-gradient(ellipse 700px 500px at 10% 110%, rgba(246, 200, 159, 0.22), transparent 60%),
+        radial-gradient(ellipse 500px 300px at 50% 40%, rgba(255, 255, 255, 0.04), transparent 70%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px 48px;
+      position: relative;
+    }
+
+    /* soft floating stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff6e6;
+      border-radius: 50%;
+      opacity: 0.5;
+      box-shadow: 0 0 10px 2px rgba(255, 246, 230, 0.35);
+      animation: twinkle 4s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.3); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(860px, 100%);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .badge .dot {
+      width: 8px;
+      height: 8px;
+      background: #f2a6a0;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(242, 166, 160, 0.12);
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(242, 166, 160, 0.12); }
+      50% { box-shadow: 0 0 0 10px rgba(242, 166, 160, 0.06); }
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 6vw, 62px);
+      line-height: 1.25;
+      font-weight: 800;
+      color: #fffaf7;
+      text-wrap: balance;
+    }
+
+    h1 .accent {
+      color: var(--warm);
+      display: inline-block;
+    }
+
+    .subtitle {
+      margin: 0 auto 38px;
+      max-width: 620px;
+      font-size: clamp(16px, 2.6vw, 21px);
+      line-height: 1.9;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    .time-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 26px 10px 22px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255,255,255,0.08);
+      min-width: 0;
+    }
+
+    .time-value {
+      display: block;
+      font-size: clamp(34px, 6vw, 56px);
+      font-weight: 800;
+      line-height: 1;
+      color: #fffaf7;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 15px;
+      color: #ecd9d2;
+      font-weight: 500;
+    }
+
+    .target-note {
+      margin: 0;
+      font-size: 14px;
+      color: #d9c7c5;
+      opacity: 0.9;
+    }
+
+    .target-note span {
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Reveal section */
+    .reveal {
+      display: none;
+      margin-top: 10px;
+      animation: revealIn 1.2s ease both;
+    }
+
+    .reveal.show {
+      display: block;
+    }
+
+    @keyframes revealIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 30px;
+      padding: 44px 34px 38px;
+      max-width: 760px;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(246, 200, 159, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reveal-card::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(246, 200, 159, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .reveal-icon {
+      font-size: 42px;
+      margin-bottom: 18px;
+      display: block;
+      filter: drop-shadow(0 6px 18px rgba(246, 200, 159, 0.25));
+    }
+
+    .reveal-title {
+      margin: 0 0 26px;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      color: #fff8f3;
+      line-height: 1.4;
+    }
+
+    .reveal-title .soft {
+      color: var(--warm);
+    }
+
+    .messages {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .messages li {
+      font-size: clamp(18px, 2.8vw, 24px);
+      line-height: 1.9;
+      color: #fbeee9;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .messages li .heart {
+      color: #f2a6a0;
+      margin-left: 6px;
+    }
+
+    .signature {
+      margin-top: 30px;
+      font-size: 17px;
+      color: var(--gold);
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    /* hide countdown when revealed */
+    .countdown-wrap.hidden {
+      display: none;
+    }
+
+    /* footer hint */
+    .footer-hint {
+      margin-top: 34px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .footer-hint kbd {
+      font-family: inherit;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    @media (max-width: 680px) {
+      .countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 420px;
+      }
+      .time-box {
+        padding: 22px 8px 18px;
+        border-radius: 18px;
+      }
+      .reveal-card {
+        padding: 34px 20px 30px;
+        border-radius: 24px;
+      }
+      .messages li {
+        padding: 14px 14px;
+      }
+      .badge {
+        font-size: 14px;
+        padding: 9px 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .time-value {
+        font-size: 34px;
+      }
+      .time-label {
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- نجوم زخرفية -->
+  <div class="stars" aria-hidden="true" id="stars"></div>
+
+  <main class="wrap">
+    <div class="badge">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="badgeText">في انتظار لحظة جميلة</span>
+    </div>
+
+    <h1>
+      <span id="headline">شي حلو بيصير</span>
+      <span class="accent" id="headlineAccent">بعد العدّ التنازلي</span>
+    </h1>
+
+    <p class="subtitle" id="subtitle">
+      كل ثانية تقرّبنا للحظة اللي تنقال فيها الكلمة من القلب.
+    </p>
+
+    <!-- العدّ التنازلي -->
+    <section class="countdown-wrap hidden" id="countdownWrap" aria-label="العد التنازلي">
+      <div class="countdown">
+        <div class="time-box">
+          <span class="time-value" id="days">00</span>
+          <span class="time-label">يوم</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">ساعة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">دقيقة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">ثانية</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحتوى اللي يظهر بعد انتهاء العدّ -->
+    <section class="reveal" id="reveal" aria-live="polite">
+      <div class="reveal-card">
+        <span class="reveal-icon" aria-hidden="true">🤍</span>
+        <h2 class="reveal-title">
+          سنة جديدة
+          <span class="soft">وذكريات جميلة</span>
+        </h2>
+
+        <ul class="messages">
+          <li><span class="heart">✦</span> في هالسنة عرفت إنسانة مو مثل أي أحد.</li>
+          <li><span class="heart">✦</span> هالإنسانة خلت يومي وحياتي أحلى بوجودها في حياتي.</li>
+          <li><span class="heart">✦</span> مو بس سنة مرت… سنة حلوة لأنك كنتِ جزء منها.</li>
+          <li><span class="heart">✦</span> وكل سنة تجي، أتمنى تكونين أجمل شي فيها.</li>
+        </ul>
+
+        <p class="signature">وبداية 2027 أحلى لأنك فيها 🤍</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================
+    // الإعدادات
+    // =========================
+    // موعد الفتح: أول ما يبدأ 1 يناير 2027 (12:00 منتصف الليل / الفجر) بتوقيت البحرين (UTC+3)
+    const TARGET_DATE = new Date('2027-01-01T00:00:00+03:00');
+
+    // وضع المعاينة (يفتح الرسالة مباشرة عند إضافة ?test=1 للرابط)
+    const params = new URLSearchParams(window.location.search);
+    const isTestMode = params.get('test') === '1';
+
+    // =========================
+    // عناصر الصفحة
+    // =========================
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const countdownWrap = document.getElementById('countdownWrap');
+    const reveal = document.getElementById('reveal');
+    const badgeText = document.getElementById('badgeText');
+    const headline = document.getElementById('headline');
+    const headlineAccent = document.getElementById('headlineAccent');
+    const subtitle = document.getElementById('subtitle');
+
+    function pad(n) {
+      return String(Math.max(0, n)).padStart(2, '0');
+    }
+
+    function showReveal() {
+      countdownWrap.classList.add('hidden');
+      reveal.classList.add('show');
+      badgeText.textContent = 'وصلنا للحظة الحلوة';
+      headline.textContent = 'الحين وقتها';
+      headlineAccent.textContent = '';
+      subtitle.textContent = 'في كلام من القلب يستاهل يُقال اليوم.';
+    }
+
+    function updateCountdown() {
+      if (isTestMode) {
+        showReveal();
+        return;
+      }
+
+      const now = new Date();
+      const diff = TARGET_DATE - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        showReveal();
+        return;
+      }
+
+      // الوقت لم يحن بعد: أظهر العدّ التنازلي
+      countdownWrap.classList.remove('hidden');
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (24 * 60 * 60));
+      const hours = Math.floor((totalSeconds % (24 * 60 * 60)) / (60 * 60));
+      const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    }
+
+    // =========================
+    // نجوم بسيطة بالخلفية
+    // =========================
+    (function createStars() {
+      const container = document.getElementById('stars');
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement('span');
+        s.className = 'star';
+        const size = 2 + Math.random() * 3;
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        s.style.top = (Math.random() * 100) + '%';
+        s.style.left = (Math.random() * 100) + '%';
+        s.style.animationDelay = (Math.random() * 4) + 's';
+        s.style.animationDuration = (3 + Math.random() * 4) + 's';
+        container.appendChild(s);
+      }
+    })();
+
+    // تشغيل
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
